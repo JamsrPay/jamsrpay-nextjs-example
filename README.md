@@ -4,7 +4,7 @@ This repo helps you quickly set up and configure JamsrPay.
 
 ## Prerequisites
 
-Before setting up JamsrPay, ensure you have the following:
+Before setting up JamsrPay, ensure you have the following setup:
 
 - Node.js
 - PostgreSQL database
