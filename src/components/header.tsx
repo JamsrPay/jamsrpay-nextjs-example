@@ -1,10 +1,10 @@
-import { Link } from "@jamsr-ui/next";
+import Link from "next/link";
 import { Header } from "@jamsr-ui/react";
 import { Route } from "next";
 
 const navItems: { title: string; href: Route }[] = [
   {
-    title: "Create Invoice",
+    title: "Create payment",
     href: "/",
   },
   {

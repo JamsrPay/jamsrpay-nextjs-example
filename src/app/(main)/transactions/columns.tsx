@@ -8,10 +8,10 @@ export type TypedColumnDef<T> = ColumnDef<T> & {
   accessorKey: keyof T;
 };
 
-export const columns: TypedColumnDef<Transaction>[] = [
+export const columns: TypedColumnDef<Pick<Transaction, "id" | "amount" | "status" | "createdAt" | "updatedAt">>[] = [
   {
     accessorKey: "id",
-    header: "Invoice Id",
+    header: "Order ID",
   },
   {
     accessorKey: "amount",
@@ -45,6 +45,6 @@ export const columns: TypedColumnDef<Transaction>[] = [
   {
     accessorKey: "updatedAt",
     header: "Last Processed",
-    accessorFn: (row) => new Date(row.createdAt).toUTCString(),
+    accessorFn: (row) => new Date(row.updatedAt).toUTCString(),
   },
 ];
