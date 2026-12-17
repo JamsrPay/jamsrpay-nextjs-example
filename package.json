@@ -1,5 +1,5 @@
 {
-  "name": "jamsrpay-nexjs-example",
+  "name": "jamsrpay-nextjs-example",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -15,9 +15,10 @@
     "@hookform/resolvers": "^3.10.0",
     "@jamsr-ui/next": "^0.1.0",
     "@jamsr-ui/react": "0.1.0",
+    "@jamsrpay/sdk": "0.2.2",
     "@prisma/client": "6.3.1",
     "@tailwindcss/postcss": "^4.0.1",
-    "next": "15.1.6",
+    "next": "15.5.31",
     "postcss": "^8.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -31,7 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.1.6",
+    "eslint-config-next": "15.5.31",
     "prisma": "^6.3.1",
     "typescript": "^5"
   },

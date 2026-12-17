@@ -7,8 +7,12 @@ export const metadata: Metadata = {
   title: "Transactions",
 };
 
+export const dynamic = "force-dynamic";
+
 const Page = async () => {
-  const records = await prisma.transaction.findMany();
+  const records = await prisma.transaction.findMany({
+    select: { id: true, amount: true, status: true, createdAt: true, updatedAt: true },
+  });
   return (
     <DataTable
       columns={columns}

@@ -24,8 +24,7 @@ export const PaymentForm = () => {
   const onSubmit = handleSubmit(async (data) => {
     const response = await createPayment(data);
     if (response.success === true) {
-      window.open(response.paymentUrl);
-      toast.success(response.message);
+      window.location.assign(response.paymentUrl);
     } else {
       toast.error(response.message);
     }
@@ -40,7 +39,7 @@ export const PaymentForm = () => {
       <RHFInput<FormValues>
         name="amount"
         variant="outlined"
-        label="Enter amount"
+        label="Amount (USD)"
         isNumberInput
       />
       <Button

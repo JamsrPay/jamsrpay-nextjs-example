@@ -16,6 +16,9 @@ datasource db {
 model Transaction {
   id        String            @id @default(uuid()) @db.Uuid
   amount    Float
+  intentId  String? @unique
+  storeId   String?
+  invoiceId String? @unique
   status    TransactionStatus @default(PENDING)
   createdAt DateTime          @default(now())
   updatedAt DateTime          @updatedAt

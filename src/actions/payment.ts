@@ -1,48 +1,24 @@
 "use server";
 
-import { Jamsrpay } from "@/lib/jamsrpay";
-import { JamsrPayConfig } from "@/lib/jamsrpay/types";
+import { openCheckout, validAmount } from "@/lib/checkout.mjs";
 import prisma from "@/lib/prisma";
 import { CreatePaymentFormValues } from "@/types";
+import { paymentSchema } from "@/validation/payment";
 
-export const createPayment = async (data: CreatePaymentFormValues) => {
-  try {
-    const { amount } = data;
-    const ENVIRONMENT: JamsrPayConfig["ENVIRONMENT"] = "test";
-    const API_KEY = process.env.API_KEY;
-    if (!API_KEY) {
-      throw new Error("API_KEY is not set in env");
-    }
-    const jamsrpay = new Jamsrpay({ API_KEY, ENVIRONMENT });
-
-    // create transaction
-    const { id: transactionId } = await prisma.transaction.create({
-      data: {
-        amount,
-      },
-    });
-    console.log(`Transaction created with id ${transactionId}`);
-
-    // create order
-    const { id, paymentUrl } = await jamsrpay.createInvoice({
-      amount,
-      orderId: transactionId,
-      cancelUrl: "http://localhost:3000",
-      successUrl: "http://localhost:3000",
-    });
-    console.log(`Invoice created with id ${id}`);
-    console.log(`Invoice created with url ${paymentUrl}`);
-
-    return {
-      id,
-      paymentUrl,
-      success: true,
-      message: "Payment has been created",
-    } as const;
-  } catch (e: unknown) {
-    return {
-      success: false,
-      message: e instanceof Error ? e.message : "Something went wrong",
-    } as const;
+export async function createPayment(data: CreatePaymentFormValues) {
+  const parsed = paymentSchema.safeParse(data);
+  if (!parsed.success || !validAmount(parsed.data.amount)) {
+    return { success: false, message: "Enter a USD amount with up to two decimals." } as const;
   }
-};
+  try {
+    const order = await prisma.transaction.create({ data: parsed.data });
+    const intent = await openCheckout(order);
+    await prisma.transaction.update({
+      where: { id: order.id },
+      data: { storeId: intent.storeId, intentId: intent.id },
+    });
+    return { success: true, paymentUrl: intent.checkoutUrl } as const;
+  } catch {
+    return { success: false, message: "Could not open sandbox checkout." } as const;
+  }
+}
